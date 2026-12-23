@@ -107,6 +107,7 @@ async def setup_entry(hass, fake, state="sharing"):
 
 
 async def tick(hass, seconds):
+    await hass.async_block_till_done()   # newer Home Assistant delivers state changes on the next loop turn: let them land first
     async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=seconds))
     await hass.async_block_till_done()
 

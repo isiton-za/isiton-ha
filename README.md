@@ -35,7 +35,7 @@ You can change the sensors later under **Configure**.
 | Connection | waiting for the email, waiting for your street, sharing, paused or stopped |
 | Grid as shared | the last grid value IsItOn received from your home |
 | Last reading shared | when that was |
-| Power in my suburb | IsItOn's public status for your suburb (needs at least 5 homes) |
+| Power in my suburb | IsItOn's public status for your suburb (shown once enough homes there share readings) |
 | Send the confirmation email again | button, for a lost or expired link |
 
 ## How grid on/off is decided

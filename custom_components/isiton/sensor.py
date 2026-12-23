@@ -77,7 +77,7 @@ class LastSentSensor(_Base):
 
 
 class AreaSensor(_Base):
-    """The public IsItOn status of the suburb, from many homes together (needs 5 homes for a public status)."""
+    """The public IsItOn status of the suburb, from many homes together (needs enough homes for a public status)."""
     _attr_device_class = SensorDeviceClass.ENUM
     _attr_options = AREA_STATES
     _attr_icon = "mdi:home-lightning-bolt"

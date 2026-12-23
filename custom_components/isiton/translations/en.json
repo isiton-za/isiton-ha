@@ -1,0 +1,127 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Share your grid status with IsItOn?",
+        "description": "IsItOn? shows whether Tshwane streets have power, using readings from homes like yours. Choose the sensors that measure the **grid** (the incoming municipal supply). Only the grid status, voltage and frequency are sent, every 5 minutes and straight away when the grid goes off or comes back. Nothing can be sent back into your home.",
+        "data": {
+          "grid_voltage_l1": "Grid voltage (L1)",
+          "grid_voltage_l2": "Grid voltage L2 (three-phase only)",
+          "grid_voltage_l3": "Grid voltage L3 (three-phase only)",
+          "grid_frequency": "Grid frequency (optional)",
+          "grid_status": "Grid connected sensor (optional)"
+        },
+        "data_description": {
+          "grid_voltage_l1": "Voltage on the grid side: the inverter's grid voltage or an energy meter at the incoming supply. Not the load, backup or battery side.",
+          "grid_voltage_l2": "Only for a three-phase supply.",
+          "grid_voltage_l3": "Only for a three-phase supply.",
+          "grid_frequency": "Grid frequency in Hz, if your inverter or meter reports it.",
+          "grid_status": "A sensor that is on when the grid is connected and off when it isn't. Used only when no voltage is available."
+        }
+      },
+      "email": {
+        "title": "Confirm by email",
+        "description": "Current readings: {values}.\n\nWe'll email you a link. Open it to choose your suburb and street; nothing is shared until you do. Your street block (about 250 m) is the most precise location IsItOn ever shows, and only once enough homes nearby take part.",
+        "data": {
+          "email": "Email address"
+        },
+        "data_description": {
+          "email": "Used only to confirm this connection and to let you change or stop it later at isiton.co.za/me."
+        }
+      }
+    },
+    "error": {
+      "need_grid": "Choose a grid voltage sensor (or a grid connected sensor).",
+      "need_l1": "Choose L1 before L2 or L3.",
+      "duplicate": "Each sensor can be chosen only once.",
+      "unavailable": "This sensor has no value right now. Choose one that is reporting.",
+      "not_number": "This sensor doesn't report a number.",
+      "not_on_off": "This sensor must be on or off.",
+      "not_voltage": "This doesn't look like a mains voltage (over 400 V).",
+      "not_frequency": "This doesn't look like a mains frequency.",
+      "cannot_connect": "Couldn't reach isiton.co.za. Check the internet connection and try again.",
+      "refused": "IsItOn said: {error}"
+    },
+    "abort": {
+      "already_configured": "This Home Assistant is already connected with these sensors and email address."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Grid sensors",
+        "description": "Change which sensors IsItOn? reads. Your connection stays the same.",
+        "data": {
+          "grid_voltage_l1": "Grid voltage (L1)",
+          "grid_voltage_l2": "Grid voltage L2 (three-phase only)",
+          "grid_voltage_l3": "Grid voltage L3 (three-phase only)",
+          "grid_frequency": "Grid frequency (optional)",
+          "grid_status": "Grid connected sensor (optional)"
+        },
+        "data_description": {
+          "grid_voltage_l1": "Voltage on the grid side: the inverter's grid voltage or an energy meter at the incoming supply. Not the load, backup or battery side.",
+          "grid_voltage_l2": "Only for a three-phase supply.",
+          "grid_voltage_l3": "Only for a three-phase supply.",
+          "grid_frequency": "Grid frequency in Hz, if your inverter or meter reports it.",
+          "grid_status": "A sensor that is on when the grid is connected and off when it isn't. Used only when no voltage is available."
+        }
+      }
+    },
+    "error": {
+      "need_grid": "Choose a grid voltage sensor (or a grid connected sensor).",
+      "need_l1": "Choose L1 before L2 or L3.",
+      "duplicate": "Each sensor can be chosen only once.",
+      "unavailable": "This sensor has no value right now. Choose one that is reporting.",
+      "not_number": "This sensor doesn't report a number.",
+      "not_on_off": "This sensor must be on or off.",
+      "not_voltage": "This doesn't look like a mains voltage (over 400 V).",
+      "not_frequency": "This doesn't look like a mains frequency."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "connection": {
+        "name": "Connection",
+        "state": {
+          "waiting_for_email": "Waiting for you to open the email",
+          "waiting_for_street": "Waiting for you to choose your street",
+          "sharing": "Sharing",
+          "paused": "Paused",
+          "stopped": "Stopped",
+          "expired": "Link expired, send it again",
+          "service_paused": "Paused by IsItOn",
+          "unknown": "Unknown",
+          "error": "Error"
+        }
+      },
+      "shared_grid": {
+        "name": "Grid as shared",
+        "state": {
+          "on": "On",
+          "off": "Off",
+          "unknown": "Unknown"
+        }
+      },
+      "last_shared": {
+        "name": "Last reading shared"
+      },
+      "area_power": {
+        "name": "Power in my suburb",
+        "state": {
+          "on": "Power on",
+          "outage": "Outage",
+          "partial": "Partial outage",
+          "returning": "Supply returning",
+          "low": "Low voltage",
+          "municipal": "City reports open",
+          "not_enough_homes": "Not enough homes yet"
+        }
+      }
+    },
+    "button": {
+      "resend": {
+        "name": "Send the confirmation email again"
+      }
+    }
+  }
+}

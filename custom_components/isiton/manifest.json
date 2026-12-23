@@ -1,0 +1,12 @@
+{
+  "domain": "isiton",
+  "name": "IsItOn?",
+  "codeowners": ["@isiton-za"],
+  "config_flow": true,
+  "documentation": "https://isiton.co.za/home-assistant",
+  "integration_type": "service",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/isiton-za/isiton-ha/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

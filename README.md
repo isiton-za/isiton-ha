@@ -15,7 +15,7 @@ The integration only sends readings out, to `https://isiton.co.za`. It never sen
 
 ## Install
 
-With HACS: [add this repository to HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=isiton-za&repository=isiton-ha&category=integration), download **IsItOn?**, and restart Home Assistant.
+With HACS: open HACS in Home Assistant, search for **IsItOn?**, tap **Download**, and restart Home Assistant. Or [open it in HACS directly](https://my.home-assistant.io/redirect/hacs_repository/?owner=isiton-za&repository=isiton-ha&category=integration).
 
 Without HACS: download the zip from [isiton.co.za/home-assistant](https://isiton.co.za/home-assistant), unzip it into `config/custom_components/`, and restart Home Assistant.
 

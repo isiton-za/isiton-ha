@@ -1,4 +1,4 @@
-"""Diagnostics download: never includes the token or the email address."""
+"""Diagnostics download: never includes the token, the email address or where the home is (suburb, street block)."""
 from __future__ import annotations
 
 from typing import Any
@@ -10,6 +10,7 @@ from . import IsItOnConfigEntry
 from .const import CONF_EMAIL, CONF_TOKEN
 
 REDACT = {CONF_TOKEN, CONF_EMAIL, "title"}
+INFO_REDACT = {"code", "area", "area_id", "block"}
 
 
 async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: IsItOnConfigEntry) -> dict[str, Any]:
@@ -17,7 +18,7 @@ async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: IsItOnC
     return {
         "entry": async_redact_data({**entry.data, **entry.options}, REDACT),
         "state": hub.state,
-        "info": async_redact_data(hub.info, {"code"}),
+        "info": async_redact_data(hub.info, INFO_REDACT),
         "shared_grid": hub.grid,
         "last_sent": hub.last_sent.isoformat() if hub.last_sent else None,
         "readings_waiting": len(hub.queue),

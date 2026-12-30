@@ -2,7 +2,7 @@
 from datetime import timedelta
 
 DOMAIN = "isiton"
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 
 BASE_URL = "https://isiton.co.za"
 API_URL = f"{BASE_URL}/api"

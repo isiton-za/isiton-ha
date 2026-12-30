@@ -175,8 +175,11 @@ async def test_remove_stops_sharing(hass: HomeAssistant, fake) -> None:
     assert any(c["action"] == "ha.stop" and c["args"]["token"] == TOKEN for c in fake.calls)
 
 
-async def test_diagnostics_hide_token_and_email(hass: HomeAssistant, fake) -> None:
+async def test_diagnostics_hide_token_email_and_location(hass: HomeAssistant, fake) -> None:
     from custom_components.isiton.diagnostics import async_get_config_entry_diagnostics
     entry = await setup_entry(hass, fake)
+    assert entry.runtime_data.info.get("area") == "Waterkloof Ridge"   # the hub does know the location
     d = json.dumps(await async_get_config_entry_diagnostics(hass, entry))
     assert TOKEN not in d and "owner@example.test" not in d
+    for secret in ("ABC123", "Waterkloof Ridge", "waterkloof-ridge", "WR-12"):
+        assert secret not in d
